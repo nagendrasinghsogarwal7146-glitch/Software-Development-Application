@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Task & Assignment Tracker</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <i class="fas fa-tasks"></i>
+        <div>
+          <h1>TaskTracker</h1>
+          <span class="subtitle">Student Edition</span>
+        </div>
+      </div>
+      <nav class="nav-menu">
+        <button data-page="dashboard" class="nav-link active">
+          <i class="fas fa-chart-line"></i>
+          <span>Dashboard</span>
+        </button>
+        <button data-page="tasks" class="nav-link">
+          <i class="fas fa-check-square"></i>
+          <span>Tasks</span>
+        </button>
+        <button data-page="categories" class="nav-link">
+          <i class="fas fa-folder"></i>
+          <span>Categories</span>
+        </button>
+        <button data-page="notifications" class="nav-link">
+          <i class="fas fa-bell"></i>
+          <span>Notifications</span>
+        </button>
+        <button data-page="analytics" class="nav-link">
+          <i class="fas fa-bar-chart"></i>
+          <span>Analytics</span>
+        </button>
+        <button data-page="admin" class="nav-link">
+          <i class="fas fa-shield-alt"></i>
+          <span>Admin</span>
+        </button>
+        <button data-page="profile" class="nav-link">
+          <i class="fas fa-user-circle"></i>
+          <span>Profile</span>
+        </button>
+      </nav>
+    </aside>
+    <main class="main-content">
+      <header class="topbar">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="search" id="globalSearch" placeholder="Search tasks, assignments..." />
+        </div>
+        <button id="openAddTask" class="btn btn-primary">
+          <i class="fas fa-plus"></i>
+          <span>Add Task</span>
+        </button>
+      </header>
+
+      <section id="appViews" class="view-container">
+        <div id="dashboardPage" class="page active">
+          <div class="page-header">
+            <div>
+              <h1>Welcome Back</h1>
+              <p class="page-subtitle">Here's your task overview for today</p>
+            </div>
+          </div>
+          <div class="cards-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(79, 70, 229, 0.1); color: #4f46e5;">
+                <i class="fas fa-tasks"></i>
+              </div>
+              <h3>Total Tasks</h3>
+              <p id="dashboardTotalTasks" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                <i class="fas fa-hourglass-half"></i>
+              </div>
+              <h3>Pending</h3>
+              <p id="dashboardPending" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(34, 197, 94, 0.1); color: #22c55e;">
+                <i class="fas fa-check-circle"></i>
+              </div>
+              <h3>Completed</h3>
+              <p id="dashboardCompleted" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(239, 68, 68, 0.1); color: #ef4444;">
+                <i class="fas fa-exclamation-circle"></i>
+              </div>
+              <h3>Overdue</h3>
+              <p id="dashboardOverdue" class="stat-value">0</p>
+            </div>
+          </div>
+          <div class="recent-block">
+            <h2>
+              <i class="fas fa-calendar-check"></i>
+              Upcoming Deadlines
+            </h2>
+            <ul id="upcomingList" class="deadline-list"></ul>
+          </div>
+        </div>
+
+        <div id="tasksPage" class="page">
+          <div class="page-header">
+            <div>
+              <h1>All Tasks</h1>
+              <p class="page-subtitle">Manage and track all your assignments</p>
+            </div>
+          </div>
+          <div class="toolbar">
+            <select id="filterStatus" class="filter-select">
+              <option value="">All Status</option>
+              <option value="pending">Pending</option>
+              <option value="completed">Completed</option>
+              <option value="overdue">Overdue</option>
+            </select>
+            <select id="filterPriority" class="filter-select">
+              <option value="">All Priority</option>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+            <button id="refreshTasks" class="btn btn-secondary">
+              <i class="fas fa-sync"></i> Refresh
+            </button>
+          </div>
+          <div id="taskList" class="task-list"></div>
+        </div>
+
+        <div id="categoriesPage" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Categories</h1>
+              <p class="page-subtitle">Organize your tasks by categories</p>
+            </div>
+          </div>
+          <div class="category-controls">
+            <button id="createCategoryButton" class="btn btn-primary">
+              <i class="fas fa-plus"></i> New Category
+            </button>
+          </div>
+          <div id="categoryList" class="category-list"></div>
+        </div>
+
+        <div id="notificationsPage" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Notifications</h1>
+              <p class="page-subtitle">Stay updated with your task alerts</p>
+            </div>
+          </div>
+          <div id="notificationList" class="notification-list"></div>
+        </div>
+
+        <div id="analyticsPage" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Analytics</h1>
+              <p class="page-subtitle">Insights into your productivity</p>
+            </div>
+          </div>
+          <div class="analytics-grid">
+            <div class="analytic-card">
+              <h3>
+                <i class="fas fa-chart-bar"></i>
+                Weekly Report
+              </h3>
+              <div id="weeklyChart"></div>
+            </div>
+            <div class="analytic-card">
+              <h3>
+                <i class="fas fa-chart-line"></i>
+                Monthly Report
+              </h3>
+              <div id="monthlyChart"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="adminPage" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Admin Dashboard</h1>
+              <p class="page-subtitle">System management and reports</p>
+            </div>
+          </div>
+          <div class="cards-grid">
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(139, 92, 246, 0.1); color: #8b5cf6;">
+                <i class="fas fa-users"></i>
+              </div>
+              <h3>Users</h3>
+              <p id="adminUsers" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(59, 130, 246, 0.1); color: #3b82f6;">
+                <i class="fas fa-tasks"></i>
+              </div>
+              <h3>Tasks</h3>
+              <p id="adminTasks" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(249, 115, 22, 0.1); color: #f97316;">
+                <i class="fas fa-folder"></i>
+              </div>
+              <h3>Categories</h3>
+              <p id="adminCategories" class="stat-value">0</p>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon" style="background: rgba(16, 185, 129, 0.1); color: #10b981;">
+                <i class="fas fa-shield-alt"></i>
+              </div>
+              <h3>Audit Logs</h3>
+              <p id="adminAudits" class="stat-value">0</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="profilePage" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Profile Settings</h1>
+              <p class="page-subtitle">Manage your account information</p>
+            </div>
+          </div>
+          <div class="profile-card">
+            <div class="profile-field">
+              <label>
+                <i class="fas fa-user"></i>
+                Full Name
+              </label>
+              <input id="profileName" disabled />
+            </div>
+            <div class="profile-field">
+              <label>
+                <i class="fas fa-envelope"></i>
+                Email Address
+              </label>
+              <input id="profileEmail" disabled />
+            </div>
+            <div class="profile-field">
+              <label>
+                <i class="fas fa-badge"></i>
+                User Role
+              </label>
+              <input id="profileRole" disabled />
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="modal hidden" id="taskModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="taskModalTitle">Create New Task</h2>
+        <button class="close-btn cancel-task" type="button" aria-label="Close">
+          <i class="fas fa-times"></i>
+        </button>
+      </div>
+      <form id="taskForm" class="form-grid">
+        <div class="form-group">
+          <label for="taskTitle">
+            <i class="fas fa-heading"></i>
+            Task Title
+          </label>
+          <input id="taskTitle" type="text" required maxlength="120" placeholder="Enter task title" />
+        </div>
+        <div class="form-group">
+          <label for="taskCategory">
+            <i class="fas fa-folder"></i>
+            Category
+          </label>
+          <select id="taskCategory" required></select>
+        </div>
+        <div class="form-group">
+          <label for="taskDueDate">
+            <i class="fas fa-calendar"></i>
+            Due Date
+          </label>
+          <input id="taskDueDate" type="date" required />
+        </div>
+        <div class="form-group">
+          <label for="taskPriority">
+            <i class="fas fa-flag"></i>
+            Priority
+          </label>
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+          </select>
+        </div>
+        <div class="form-group form-full">
+          <label for="taskDescription">
+            <i class="fas fa-align-left"></i>
+            Description
+          </label>
+          <textarea id="taskDescription" maxlength="1200" placeholder="Add task description (optional)"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary cancel-task">Cancel</button>
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save"></i>
+            Save Task
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
